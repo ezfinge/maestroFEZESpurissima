@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dados para Reset - Maestro</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background:
+                    linear-gradient(rgba(15, 23, 42, 0.62), rgba(15, 23, 42, 0.72)),
+                    url("/fundo.jpg") center / cover no-repeat fixed;
+        }
+        .card {
+            background: rgba(30, 41, 59, 0.90);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            border-radius: 14px;
+            padding: 32px 28px;
+            max-width: 440px;
+            width: 100%;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+        }
+        .topo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+        .topo h1 { font-size: 1.3rem; }
+        .topo a { color: #94a3b8; text-decoration: none; font-size: 0.9rem; }
+        .topo a:hover { color: #f8fafc; }
+
+        .campo { margin-bottom: 16px; }
+        label {
+            display: block;
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            margin-bottom: 6px;
+        }
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 8px;
+            border: 1px solid #475569;
+            background: rgba(15, 23, 42, 0.88);
+            color: #f8fafc;
+            font-size: 1rem;
+            outline: none;
+        }
+        input:focus { border-color: #3b82f6; }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #fff;
+            background: #2563eb;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 6px;
+        }
+        .btn:hover:not(:disabled) { background: #1d4ed8; }
+        .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+        .btn-sec { background: #334155; margin-top: 10px; }
+        .btn-sec:hover:not(:disabled) { background: #475569; }
+
+        .msg {
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            margin-bottom: 16px;
+            display: none;
+        }
+        .msg.erro {
+            display: block;
+            background: rgba(239, 68, 68, 0.18);
+            border: 1px solid #ef4444;
+            color: #fecaca;
+        }
+        .msg.info {
+            display: block;
+            background: rgba(59, 130, 246, 0.18);
+            border: 1px solid #3b82f6;
+            color: #bfdbfe;
+        }
+
+        .lista-mae {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 14px 0 16px;
+        }
+        .opcao-mae {
+            padding: 12px 14px;
+            border-radius: 8px;
+            border: 1px solid #475569;
+            background: rgba(15, 23, 42, 0.88);
+            color: #f8fafc;
+            text-align: left;
+            font-size: 0.98rem;
+            cursor: pointer;
+        }
+        .opcao-mae:hover:not(:disabled) {
+            border-color: #3b82f6;
+            background: #172554;
+        }
+
+        .resultado {
+            background: rgba(15, 23, 42, 0.88);
+            border: 1px solid #22c55e;
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 16px;
+        }
+        .resultado-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(30, 41, 59, 0.92);
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+        .resultado-item small { color: #94a3b8; display: block; font-size: 0.78rem; }
+        .resultado-item strong { font-size: 1.1rem; color: #f8fafc; }
+        .btn-copy {
+            padding: 6px 10px;
+            border-radius: 6px;
+            border: none;
+            background: #334155;
+            color: #f8fafc;
+            cursor: pointer;
+            font-size: 0.82rem;
+        }
+        .oculto { display: none; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <div class="topo">
+        <h1>Resetar Maestro</h1>
+        <a href="/">← Início</a>
+    </div>
+
+    <div id="msg" class="msg"></div>
+
+    <form id="form-dados">
+        <div class="campo">
+            <label for="cpf">CPF</label>
+            <input type="text" id="cpf" placeholder="000.000.000-00" maxlength="14" required />
+        </div>
+        <div class="campo">
+            <label for="nascimento">Data de Nascimento</label>
+            <input type="text" id="nascimento" placeholder="dd/mm/aaaa" maxlength="10" required />
+        </div>
+        <div class="campo">
+            <label for="admissao">Data de Admissão</label>
+            <input type="text" id="admissao" placeholder="dd/mm/aaaa" maxlength="10" required />
+        </div>
+        <button type="submit" id="btn-enviar" class="btn">Continuar</button>
+    </form>
+
+    <div id="etapa-mae" class="oculto">
+        <p style="color:#cbd5e1; font-size:0.92rem;">Selecione o nome da mãe:</p>
+        <div id="lista-mae" class="lista-mae"></div>
+        <button type="button" id="btn-voltar" class="btn btn-sec">Voltar</button>
+    </div>
+
+    <div id="etapa-resultado" class="oculto">
+        <div class="resultado">
+            <div style="color:#4ade80; font-weight:600;">Concluído com sucesso</div>
+            <div class="resultado-item">
+                <div>
+                    <small>ID do Maestro</small>
+                    <strong id="out-id">-</strong>
+                </div>
+                <button type="button" class="btn-copy" onclick="copiar('out-id', this)">Copiar</button>
+            </div>
+            <div class="resultado-item">
+                <div>
+                    <small>Nova Senha Gerada</small>
+                    <strong id="out-senha">-</strong>
+                </div>
+                <button type="button" class="btn-copy" onclick="copiar('out-senha', this)">Copiar</button>
+            </div>
+        </div>
+        <a href="/" class="btn" style="display:block; text-align:center; text-decoration:none;">Início</a>
+    </div>
+</div>
+
+<script>
+    const formDados = document.getElementById("form-dados");
+    const etapaMae = document.getElementById("etapa-mae");
+    const etapaResultado = document.getElementById("etapa-resultado");
+    const listaMae = document.getElementById("lista-mae");
+    const btnEnviar = document.getElementById("btn-enviar");
+    const msg = document.getElementById("msg");
+
+    let payloadBase = { cpf: "", nascimento: "", admissao: "" };
+
+    function setMsg(tipo, texto) {
+        msg.className = "msg " + tipo;
+        msg.textContent = texto;
+    }
+
+    function clearMsg() {
+        msg.className = "msg";
+        msg.textContent = "";
+    }
+
+    document.getElementById("cpf").addEventListener("input", (e) => {
+        let v = e.target.value.replace(/\D/g, "").slice(0, 11);
+        v = v.replace(/(\d{3})(\d)/, "$1.$2");
+        v = v.replace(/(\d{3})(\d)/, "$1.$2");
+        v = v.replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+        e.target.value = v;
+    });
+
+    ["nascimento", "admissao"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", (e) => {
+            let v = e.target.value.replace(/\D/g, "").slice(0, 8);
+            v = v.replace(/(\d{2})(\d)/, "$1/$2");
+            v = v.replace(/(\d{2})(\d)/, "$1/$2");
+            e.target.value = v;
+        });
+    });
+
+    formDados.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        clearMsg();
+
+        payloadBase = {
+            cpf: document.getElementById("cpf").value.trim(),
+            nascimento: document.getElementById("nascimento").value.trim(),
+            admissao: document.getElementById("admissao").value.trim()
+        };
+
+        btnEnviar.disabled = true;
+        btnEnviar.textContent = "Consultando...";
+        setMsg("info", "Consultando os dados no Maestro...");
+
+        try {
+            const res = await fetch("/api/maestro/opcoes-mae", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payloadBase)
+            });
+            const data = await res.json();
+
+            if (!res.ok || !data.sucesso) {
+                setMsg("erro", data.mensagem || "Erro ao consultar dados.");
+                return;
+            }
+
+            clearMsg();
+            listaMae.innerHTML = "";
+            data.opcoesMae.forEach((nome) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "opcao-mae";
+                btn.textContent = nome;
+                btn.addEventListener("click", () => concluirReset(nome));
+                listaMae.appendChild(btn);
+            });
+
+            formDados.classList.add("oculto");
+            etapaMae.classList.remove("oculto");
+        } catch (err) {
+            setMsg("erro", "Falha de conexão com o servidor.");
+        } finally {
+            btnEnviar.disabled = false;
+            btnEnviar.textContent = "Continuar";
+        }
+    });
+
+    async function concluirReset(mae) {
+        clearMsg();
+        const btns = listaMae.querySelectorAll("button");
+        btns.forEach((b) => (b.disabled = true));
+        document.getElementById("btn-voltar").disabled = true;
+        setMsg("info", "Gerando ID e nova senha no Maestro...");
+
+        try {
+            const res = await fetch("/api/maestro/executar", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ ...payloadBase, mae })
+            });
+            const data = await res.json();
+
+            if (!res.ok || !data.sucesso) {
+                setMsg("erro", data.mensagem || "Erro ao concluir reset.");
+                btns.forEach((b) => (b.disabled = false));
+                document.getElementById("btn-voltar").disabled = false;
+                return;
+            }
+
+            clearMsg();
+            document.getElementById("out-id").textContent = data.mateusId;
+            document.getElementById("out-senha").textContent = data.novaSenha;
+
+            etapaMae.classList.add("oculto");
+            etapaResultado.classList.remove("oculto");
+        } catch (err) {
+            setMsg("erro", "Falha de conexão com o servidor.");
+            btns.forEach((b) => (b.disabled = false));
+            document.getElementById("btn-voltar").disabled = false;
+        }
+    }
+
+    document.getElementById("btn-voltar").addEventListener("click", () => {
+        clearMsg();
+        etapaMae.classList.add("oculto");
+        formDados.classList.remove("oculto");
+    });
+
+    function copiar(id, btn) {
+        const val = document.getElementById(id).textContent;
+        navigator.clipboard.writeText(val).then(() => {
+            const prev = btn.textContent;
+            btn.textContent = "Copiado";
+            setTimeout(() => (btn.textContent = prev), 1500);
+        });
+    }
+</script>
+</body>
+</html>
