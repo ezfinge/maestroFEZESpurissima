@@ -148,6 +148,7 @@ public class AutomacaoMaestro {
     ) {
         Playwright playwright = null;
         Browser browser = null;
+        Page ultimaPage = null;
         try {
             playwright = Playwright.create();
             browser = playwright.chromium().launch(
@@ -156,6 +157,7 @@ public class AutomacaoMaestro {
                             .setChannel("chrome")
             );
             Page page = browser.newPage();
+            ultimaPage = page;
             page.navigate(URL_LOGIN_MAESTRO, new Page.NavigateOptions().setTimeout(30000));
             page.waitForLoadState();
 
@@ -168,6 +170,7 @@ public class AutomacaoMaestro {
             selecionarColaboradorClt(page);
             preencherCpf(page, cpfLimpo);
             clicarBotaoPorTexto(page, "Próximo");
+            page.waitForTimeout(700);
 
             if (recuperarSenha) {
                 clicarBotaoPorTexto(page, "Perguntas de segurança");
@@ -193,14 +196,20 @@ public class AutomacaoMaestro {
         } catch (Exception e) {
             System.out.println("❌ Erro no fluxo Maestro (" + (recuperarSenha ? "senha" : "ID") + "): " + e.getMessage());
             e.printStackTrace();
+            String erroTela = "";
             try {
-                if (browser != null && !browser.contexts().isEmpty() && !browser.contexts().get(0).pages().isEmpty()) {
-                    salvarDiagnostico(browser.contexts().get(0).pages().get(0), "erro_maestro.png");
+                if (ultimaPage != null && !ultimaPage.isClosed()) {
+                    erroTela = extrairMensagemErroVisivel(ultimaPage);
+                    salvarDiagnostico(ultimaPage, "erro_maestro.png");
                 }
             } catch (Exception ignored) { }
             try { if (browser != null) browser.close(); } catch (Exception ignored) { }
             try { if (playwright != null) playwright.close(); } catch (Exception ignored) { }
-            return ResultadoEtapaMae.falha("Falha ao avançar na tela do Maestro.");
+            return ResultadoEtapaMae.falha(
+                    !erroTela.isEmpty()
+                            ? erroTela
+                            : "Falha ao avançar na tela do Maestro (" + (recuperarSenha ? "recuperação de senha" : "resgate de ID") + ")."
+            );
         }
     }
 
@@ -555,9 +564,38 @@ public class AutomacaoMaestro {
     }
 
     private static void clicarBotaoPorTexto(Page page, String texto) {
-        Locator botao = page.locator("button:has-text('" + texto + "')").first();
-        botao.waitFor(new Locator.WaitForOptions().setTimeout(15000));
-        botao.click();
+        Pattern padrao = Pattern.compile(Pattern.quote(texto), Pattern.CASE_INSENSITIVE);
+        Locator botaoRole = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(padrao)).first();
+        Locator botaoTag = page.locator("button:has-text('" + texto.replace("'", "\\'") + "')").first();
+        Locator textoVisivel = page.getByText(padrao).first();
+
+        long limite = System.currentTimeMillis() + 25000;
+        while (System.currentTimeMillis() < limite) {
+            try {
+                if (botaoRole.count() > 0 && botaoRole.isVisible()) {
+                    botaoRole.scrollIntoViewIfNeeded();
+                    botaoRole.click(new Locator.ClickOptions().setTimeout(8000));
+                    page.waitForTimeout(800);
+                    return;
+                }
+                if (botaoTag.count() > 0 && botaoTag.isVisible()) {
+                    botaoTag.scrollIntoViewIfNeeded();
+                    botaoTag.click(new Locator.ClickOptions().setTimeout(8000));
+                    page.waitForTimeout(800);
+                    return;
+                }
+                if (textoVisivel.count() > 0 && textoVisivel.isVisible()) {
+                    textoVisivel.scrollIntoViewIfNeeded();
+                    textoVisivel.click(new Locator.ClickOptions().setTimeout(8000));
+                    page.waitForTimeout(800);
+                    return;
+                }
+            } catch (Exception ignored) { }
+            page.waitForTimeout(300);
+        }
+
+        botaoTag.waitFor(new Locator.WaitForOptions().setTimeout(2000));
+        botaoTag.click();
         page.waitForTimeout(800);
     }
 
