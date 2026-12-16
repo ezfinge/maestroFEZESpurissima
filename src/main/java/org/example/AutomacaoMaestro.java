@@ -170,10 +170,19 @@ public class AutomacaoMaestro {
             selecionarColaboradorClt(page);
             preencherCpf(page, cpfLimpo);
             clicarBotaoPorTexto(page, "Próximo");
-            page.waitForTimeout(700);
+            page.waitForTimeout(800);
 
             if (recuperarSenha) {
-                clicarBotaoPorTexto(page, "Perguntas de segurança");
+                Locator btnPerguntas = page.locator("button:has-text('Perguntas de segurança')").first();
+                try {
+                    btnPerguntas.waitFor(new Locator.WaitForOptions().setTimeout(3000));
+                    if (btnPerguntas.isVisible()) {
+                        btnPerguntas.click();
+                        page.waitForTimeout(800);
+                    }
+                } catch (Exception ignored) {
+                    // Fluxo atual já avança direto para a confirmação de identidade (datas + mãe)
+                }
             }
 
             preencherDatas(page, dataNascimento, dataAdmissao);
