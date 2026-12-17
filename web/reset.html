@@ -1,189 +1,242 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dados para Reset - Maestro</title>
-    <style>
-        * { box-sizing: border-box; font-family: Arial, Helvetica, sans-serif; }
-        body {
-            margin: 0;
-            min-height: 100vh;
-            background: #0f172a url('/fundo.jpg') center/cover no-repeat fixed;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            color: #f8fafc;
-        }
-        .card {
-            width: 100%;
-            max-width: 480px;
-            background: rgba(15, 23, 42, 0.90);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 14px;
-            padding: 28px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-        }
-        .topo {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 18px;
-        }
-        h1 { margin: 0; font-size: 1.4rem; }
-        .link-voltar {
-            color: #93c5fd;
-            text-decoration: none;
-            font-size: 0.9rem;
-        }
-        label {
-            display: block;
-            margin-top: 14px;
-            margin-bottom: 6px;
-            font-size: 0.9rem;
-            color: #cbd5e1;
-        }
-        input, select {
-            width: 100%;
-            padding: 11px 12px;
-            border-radius: 8px;
-            border: 1px solid #334155;
-            background: #1e293b;
-            color: #f8fafc;
-            font-size: 0.98rem;
-        }
-        button {
-            width: 100%;
-            margin-top: 18px;
-            padding: 12px;
-            border: none;
-            border-radius: 8px;
-            background: #2563eb;
-            color: #fff;
-            font-size: 1rem;
-            font-weight: bold;
-            cursor: pointer;
-        }
-        button:hover:not(:disabled) { background: #1d4ed8; }
-        button:disabled { opacity: 0.6; cursor: not-allowed; }
-        .status {
-            margin-top: 12px;
-            font-size: 0.88rem;
-            color: #93c5fd;
-            min-height: 18px;
-        }
-        .erro {
-            margin-top: 14px;
-            padding: 12px;
-            border-radius: 8px;
-            background: rgba(220, 38, 38, 0.2);
-            border: 1px solid #ef4444;
-            color: #fecaca;
-            white-space: pre-line;
-            display: none;
-        }
-        .box-salvo {
-            margin-top: 14px;
-            padding: 12px 14px;
-            border-radius: 8px;
-            background: rgba(30, 64, 175, 0.25);
-            border: 1px solid #60a5fa;
-            display: none;
-        }
-        .box-salvo-titulo {
-            font-size: 0.85rem;
-            color: #bfdbfe;
-            margin-bottom: 8px;
-            font-weight: bold;
-        }
-        .resultado {
-            margin-top: 18px;
-            padding: 16px;
-            border-radius: 10px;
-            background: rgba(22, 163, 74, 0.18);
-            border: 1px solid #22c55e;
-            display: none;
-        }
-        .linha-copia {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            margin-top: 8px;
-        }
-        .btn-copiar {
-            width: auto;
-            margin-top: 0;
-            padding: 6px 12px;
-            font-size: 0.82rem;
-            background: #334155;
-        }
-        .btn-copiar:hover { background: #475569; }
-        .lista-mae button {
-            margin-top: 8px;
-            background: #1e293b;
-            border: 1px solid #475569;
-            text-align: left;
-        }
-        .lista-mae button:hover { background: #334155; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dados para Reset - Maestro</title>
+  <style>
+    * { box-sizing: border-box; font-family: Arial, Helvetica, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #0f172a url('/fundo.jpg') center/cover no-repeat fixed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      color: #f8fafc;
+    }
+    .card {
+      width: 100%;
+      max-width: 480px;
+      background: rgba(15, 23, 42, 0.90);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+    .topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    h1 { margin: 0; font-size: 1.4rem; }
+    .link-voltar {
+      color: #93c5fd;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    label {
+      display: block;
+      margin-top: 14px;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+    input, select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #f8fafc;
+      font-size: 0.98rem;
+    }
+    button {
+      width: 100%;
+      margin-top: 18px;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: #2563eb;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover:not(:disabled) { background: #1d4ed8; }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .status {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: #93c5fd;
+      min-height: 18px;
+    }
+    .loading-box {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 10px;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      display: none;
+    }
+    .loading-topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      margin-bottom: 8px;
+      gap: 10px;
+    }
+    .loading-pct {
+      font-weight: bold;
+      color: #60a5fa;
+      white-space: nowrap;
+    }
+    .barra-trilho {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: #0f172a;
+      overflow: hidden;
+      border: 1px solid #334155;
+    }
+    .barra-progresso {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #2563eb, #38bdf8, #22c55e);
+      background-size: 200% 100%;
+      transition: width 0.35s ease;
+      animation: shimmer 1.6s linear infinite;
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .erro {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 8px;
+      background: rgba(220, 38, 38, 0.2);
+      border: 1px solid #ef4444;
+      color: #fecaca;
+      white-space: pre-line;
+      display: none;
+    }
+    .box-salvo {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: rgba(30, 64, 175, 0.25);
+      border: 1px solid #60a5fa;
+      display: none;
+    }
+    .box-salvo-titulo {
+      font-size: 0.85rem;
+      color: #bfdbfe;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+    .resultado {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 10px;
+      background: rgba(22, 163, 74, 0.18);
+      border: 1px solid #22c55e;
+      display: none;
+    }
+    .linha-copia {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .btn-copiar {
+      width: auto;
+      margin-top: 0;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      background: #334155;
+    }
+    .btn-copiar:hover { background: #475569; }
+    .lista-mae button {
+      margin-top: 8px;
+      background: #1e293b;
+      border: 1px solid #475569;
+      text-align: left;
+    }
+    .lista-mae button:hover { background: #334155; }
+  </style>
 </head>
 <body>
-<div class="card">
+  <div class="card">
     <div class="topo">
-        <h1>Resetar Maestro</h1>
-        <a class="link-voltar" href="/">← Início</a>
+      <h1>Resetar Maestro</h1>
+      <a class="link-voltar" href="/">← Início</a>
     </div>
 
     <form id="formReset">
-        <label for="cpf">CPF</label>
-        <input id="cpf" name="cpf" type="text" placeholder="000.000.000-00" required />
-        <div id="statusBusca" class="status"></div>
+      <label for="cpf">CPF</label>
+      <input id="cpf" name="cpf" type="text" placeholder="000.000.000-00" required />
+      <div id="statusBusca" class="status"></div>
 
-        <div id="boxSalvo" class="box-salvo">
-            <div class="box-salvo-titulo">Dados já salvos para este CPF:</div>
-            <div id="salvoIdLinha" class="linha-copia" style="display:none;">
-                <span>Mateus ID: <strong id="salvoIdValor"></strong></span>
-                <button type="button" class="btn-copiar" onclick="copiarTexto('salvoIdValor')">Copiar ID</button>
-            </div>
-            <div id="salvoSenhaLinha" class="linha-copia" style="display:none;">
-                <span>Última senha: <strong id="salvoSenhaValor"></strong></span>
-                <button type="button" class="btn-copiar" onclick="copiarTexto('salvoSenhaValor')">Copiar Senha</button>
-            </div>
+      <div id="boxSalvo" class="box-salvo">
+        <div class="box-salvo-titulo">Dados já salvos para este CPF:</div>
+        <div id="salvoIdLinha" class="linha-copia" style="display:none;">
+          <span>Mateus ID: <strong id="salvoIdValor"></strong></span>
+          <button type="button" class="btn-copiar" onclick="copiarTexto('salvoIdValor')">Copiar ID</button>
         </div>
+        <div id="salvoSenhaLinha" class="linha-copia" style="display:none;">
+          <span>Última senha: <strong id="salvoSenhaValor"></strong></span>
+          <button type="button" class="btn-copiar" onclick="copiarTexto('salvoSenhaValor')">Copiar Senha</button>
+        </div>
+      </div>
 
-        <label for="nascimento">Data de Nascimento</label>
-        <input id="nascimento" name="nascimento" type="text" placeholder="00/00/0000" maxlength="10" required />
+      <label for="nascimento">Data de Nascimento</label>
+      <input id="nascimento" name="nascimento" type="text" placeholder="00/00/0000" maxlength="10" required />
 
-        <label for="admissao">Data de Admissão</label>
-        <input id="admissao" name="admissao" type="text" placeholder="00/00/0000" maxlength="10" required />
+      <label for="admissao">Data de Admissão</label>
+      <input id="admissao" name="admissao" type="text" placeholder="00/00/0000" maxlength="10" required />
 
-        <button id="btnContinuar" type="submit">Continuar</button>
+      <button id="btnContinuar" type="submit">Continuar</button>
     </form>
 
+    <div id="loadingBox" class="loading-box">
+      <div class="loading-topo">
+        <span id="loadingTexto">Iniciando automação no Maestro...</span>
+        <span id="loadingPct" class="loading-pct">8%</span>
+      </div>
+      <div class="barra-trilho">
+        <div id="barraProgresso" class="barra-progresso"></div>
+      </div>
+    </div>
+
     <div id="areaMae" style="display:none; margin-top:16px;">
-        <label>Selecione o nome da mãe:</label>
-        <div id="listaMae" class="lista-mae"></div>
+      <label>Selecione o nome da mãe:</label>
+      <div id="listaMae" class="lista-mae"></div>
     </div>
 
     <div id="erroBox" class="erro"></div>
 
     <div id="resultadoBox" class="resultado">
-        <strong>Reset concluído!</strong>
-        <div class="linha-copia">
-            <span>Mateus ID: <strong id="resId"></strong></span>
-            <button type="button" class="btn-copiar" onclick="copiarTexto('resId')">Copiar ID</button>
-        </div>
-        <div class="linha-copia">
-            <span>Nova senha: <strong id="resSenha"></strong></span>
-            <button type="button" class="btn-copiar" onclick="copiarTexto('resSenha')">Copiar Senha</button>
-        </div>
+      <strong>Reset concluído!</strong>
+      <div class="linha-copia">
+        <span>Mateus ID: <strong id="resId"></strong></span>
+        <button type="button" class="btn-copiar" onclick="copiarTexto('resId')">Copiar ID</button>
+      </div>
+      <div class="linha-copia">
+        <span>Nova senha: <strong id="resSenha"></strong></span>
+        <button type="button" class="btn-copiar" onclick="copiarTexto('resSenha')">Copiar Senha</button>
+      </div>
     </div>
-</div>
+  </div>
 
-<script>
+  <script>
     const cpfInput = document.getElementById('cpf');
     const nascInput = document.getElementById('nascimento');
     const admInput = document.getElementById('admissao');
@@ -194,6 +247,11 @@
     const listaMae = document.getElementById('listaMae');
     const btnContinuar = document.getElementById('btnContinuar');
 
+    const loadingBox = document.getElementById('loadingBox');
+    const loadingTexto = document.getElementById('loadingTexto');
+    const loadingPct = document.getElementById('loadingPct');
+    const barraProgresso = document.getElementById('barraProgresso');
+
     const boxSalvo = document.getElementById('boxSalvo');
     const salvoIdLinha = document.getElementById('salvoIdLinha');
     const salvoIdValor = document.getElementById('salvoIdValor');
@@ -202,173 +260,227 @@
 
     let nomeMaeSalvo = '';
     let ultimoCpfBuscado = '';
+    let timerProgresso = null;
+    let progressoAtual = 0;
+
+    function definirProgresso(pct, texto) {
+      progressoAtual = Math.max(0, Math.min(100, Math.round(pct)));
+      barraProgresso.style.width = progressoAtual + '%';
+      loadingPct.textContent = progressoAtual + '%';
+      if (texto) loadingTexto.textContent = texto;
+    }
+
+    function iniciarLoading() {
+      pararLoading();
+      loadingBox.style.display = 'block';
+      definirProgresso(10, 'Abrindo portal do Maestro...');
+
+      const etapas = [
+        { pct: 28, texto: 'Resgatando Mateus ID e preenchendo datas...' },
+        { pct: 52, texto: 'Confirmando identidade e nome da mãe...' },
+        { pct: 76, texto: 'Gerando e alterando a nova senha...' },
+        { pct: 90, texto: 'Finalizando e salvando registro...' }
+      ];
+
+      let idx = 0;
+      timerProgresso = setInterval(() => {
+        if (idx < etapas.length) {
+          definirProgresso(etapas[idx].pct, etapas[idx].texto);
+          idx++;
+        } else if (progressoAtual < 95) {
+          definirProgresso(progressoAtual + 1, 'Aguardando resposta do portal Maestro...');
+        }
+      }, 2400);
+    }
+
+    function concluirLoading(sucesso) {
+      pararLoading();
+      if (sucesso) {
+        definirProgresso(100, 'Concluído com sucesso!');
+        setTimeout(() => {
+          loadingBox.style.display = 'none';
+        }, 500);
+      } else {
+        loadingBox.style.display = 'none';
+      }
+    }
+
+    function pararLoading() {
+      if (timerProgresso) {
+        clearInterval(timerProgresso);
+        timerProgresso = null;
+      }
+    }
 
     function limparCpf(v) {
-        return (v || '').replace(/\D+/g, '');
+      return (v || '').replace(/\D+/g, '');
     }
 
     function mascararData(input) {
-        let d = input.value.replace(/\D+/g, '').slice(0, 8);
-        if (d.length > 4) d = d.slice(0, 2) + '/' + d.slice(2, 4) + '/' + d.slice(4);
-        else if (d.length > 2) d = d.slice(0, 2) + '/' + d.slice(2);
-        input.value = d;
+      let d = input.value.replace(/\D+/g, '').slice(0, 8);
+      if (d.length > 4) d = d.slice(0, 2) + '/' + d.slice(2, 4) + '/' + d.slice(4);
+      else if (d.length > 2) d = d.slice(0, 2) + '/' + d.slice(2);
+      input.value = d;
     }
 
     nascInput.addEventListener('input', () => mascararData(nascInput));
     admInput.addEventListener('input', () => mascararData(admInput));
 
     function mostrarErro(msg) {
-        erroBox.textContent = msg;
-        erroBox.style.display = 'block';
+      erroBox.textContent = msg;
+      erroBox.style.display = 'block';
     }
 
     function limparMensagens() {
-        erroBox.style.display = 'none';
-        erroBox.textContent = '';
-        resultadoBox.style.display = 'none';
-        areaMae.style.display = 'none';
-        listaMae.innerHTML = '';
+      erroBox.style.display = 'none';
+      erroBox.textContent = '';
+      resultadoBox.style.display = 'none';
+      areaMae.style.display = 'none';
+      listaMae.innerHTML = '';
     }
 
     function atualizarBoxSalvo(data) {
-        const id = (data && data.mateusId) ? String(data.mateusId).trim() : '';
-        const senha = (data && data.ultimaSenha) ? String(data.ultimaSenha).trim() : '';
+      const id = (data && data.mateusId) ? String(data.mateusId).trim() : '';
+      const senha = (data && data.ultimaSenha) ? String(data.ultimaSenha).trim() : '';
 
-        if (!id && !senha) {
-            boxSalvo.style.display = 'none';
-            salvoIdLinha.style.display = 'none';
-            salvoSenhaLinha.style.display = 'none';
-            return;
-        }
+      if (!id && !senha) {
+        boxSalvo.style.display = 'none';
+        salvoIdLinha.style.display = 'none';
+        salvoSenhaLinha.style.display = 'none';
+        return;
+      }
 
-        if (id) {
-            salvoIdValor.textContent = id;
-            salvoIdLinha.style.display = 'flex';
-        } else {
-            salvoIdLinha.style.display = 'none';
-        }
+      if (id) {
+        salvoIdValor.textContent = id;
+        salvoIdLinha.style.display = 'flex';
+      } else {
+        salvoIdLinha.style.display = 'none';
+      }
 
-        if (senha) {
-            salvoSenhaValor.textContent = senha;
-            salvoSenhaLinha.style.display = 'flex';
-        } else {
-            salvoSenhaLinha.style.display = 'none';
-        }
+      if (senha) {
+        salvoSenhaValor.textContent = senha;
+        salvoSenhaLinha.style.display = 'flex';
+      } else {
+        salvoSenhaLinha.style.display = 'none';
+      }
 
-        boxSalvo.style.display = 'block';
+      boxSalvo.style.display = 'block';
     }
 
     async function buscarPorCpf(forcar = false) {
-        const cpfLimpo = limparCpf(cpfInput.value);
-        if (cpfLimpo.length !== 11) {
-            atualizarBoxSalvo(null);
-            return;
-        }
-        if (!forcar && cpfLimpo === ultimoCpfBuscado) return;
-        ultimoCpfBuscado = cpfLimpo;
-        statusBusca.textContent = 'Buscando dados salvos...';
+      const cpfLimpo = limparCpf(cpfInput.value);
+      if (cpfLimpo.length !== 11) {
+        atualizarBoxSalvo(null);
+        return;
+      }
+      if (!forcar && cpfLimpo === ultimoCpfBuscado) return;
+      ultimoCpfBuscado = cpfLimpo;
+      statusBusca.textContent = 'Buscando dados salvos...';
 
-        try {
-            const resp = await fetch('/api/maestro/buscar?cpf=' + encodeURIComponent(cpfLimpo));
-            if (!resp.ok) {
-                statusBusca.textContent = '';
-                atualizarBoxSalvo(null);
-                return;
-            }
-            const data = await resp.json();
-            if (data && data.encontrado) {
-                if (data.nascimento) nascInput.value = data.nascimento;
-                if (data.admissao) admInput.value = data.admissao;
-                nomeMaeSalvo = data.mae || '';
-                atualizarBoxSalvo(data);
-                statusBusca.textContent = nomeMaeSalvo
-                    ? 'Registro encontrado! Dados preenchidos.'
-                    : 'Registro encontrado! Datas preenchidas.';
-            } else {
-                nomeMaeSalvo = '';
-                atualizarBoxSalvo(null);
-                statusBusca.textContent = 'Novo CPF: preencha os dados para continuar.';
-            }
-        } catch (e) {
-            statusBusca.textContent = '';
+      try {
+        const resp = await fetch('/api/maestro/buscar?cpf=' + encodeURIComponent(cpfLimpo));
+        if (!resp.ok) {
+          statusBusca.textContent = '';
+          atualizarBoxSalvo(null);
+          return;
         }
+        const data = await resp.json();
+        if (data && data.encontrado) {
+          if (data.nascimento) nascInput.value = data.nascimento;
+          if (data.admissao) admInput.value = data.admissao;
+          nomeMaeSalvo = data.mae || '';
+          atualizarBoxSalvo(data);
+          statusBusca.textContent = nomeMaeSalvo
+            ? 'Registro encontrado! Dados preenchidos.'
+            : 'Registro encontrado! Datas preenchidas.';
+        } else {
+          nomeMaeSalvo = '';
+          atualizarBoxSalvo(null);
+          statusBusca.textContent = 'Novo CPF: preencha os dados para continuar.';
+        }
+      } catch (e) {
+        statusBusca.textContent = '';
+      }
     }
 
     cpfInput.addEventListener('blur', () => buscarPorCpf(false));
     cpfInput.addEventListener('input', () => {
-        if (limparCpf(cpfInput.value).length === 11) {
-            buscarPorCpf(false);
-        }
+      if (limparCpf(cpfInput.value).length === 11) {
+        buscarPorCpf(false);
+      }
     });
 
     async function executarReset(nomeMaeEscolhido) {
-        limparMensagens();
-        btnContinuar.disabled = true;
-        btnContinuar.textContent = 'Processando no Maestro...';
+      limparMensagens();
+      btnContinuar.disabled = true;
+      btnContinuar.textContent = 'Processando no Maestro...';
+      iniciarLoading();
 
-        try {
-            const payload = {
-                cpf: limparCpf(cpfInput.value),
-                nascimento: nascInput.value.trim(),
-                admissao: admInput.value.trim(),
-                mae: nomeMaeEscolhido || ''
-            };
+      try {
+        const payload = {
+          cpf: limparCpf(cpfInput.value),
+          nascimento: nascInput.value.trim(),
+          admissao: admInput.value.trim(),
+          mae: nomeMaeEscolhido || ''
+        };
 
-            const resp = await fetch('/api/maestro/executar', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
+        const resp = await fetch('/api/maestro/executar', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await resp.json();
+
+        if (!resp.ok || !data.sucesso) {
+          concluirLoading(false);
+          if (Array.isArray(data.opcoesMae) && data.opcoesMae.length > 0) {
+            areaMae.style.display = 'block';
+            data.opcoesMae.forEach((mae) => {
+              const b = document.createElement('button');
+              b.type = 'button';
+              b.textContent = mae;
+              b.onclick = () => executarReset(mae);
+              listaMae.appendChild(b);
             });
-            const data = await resp.json();
-
-            if (!resp.ok || !data.sucesso) {
-                if (Array.isArray(data.opcoesMae) && data.opcoesMae.length > 0) {
-                    areaMae.style.display = 'block';
-                    data.opcoesMae.forEach((mae) => {
-                        const b = document.createElement('button');
-                        b.type = 'button';
-                        b.textContent = mae;
-                        b.onclick = () => executarReset(mae);
-                        listaMae.appendChild(b);
-                    });
-                }
-                mostrarErro(data.mensagem || 'Não foi possível concluir o reset.');
-                return;
-            }
-
-            document.getElementById('resId').textContent = data.mateusId || '';
-            document.getElementById('resSenha').textContent = data.novaSenha || '';
-            resultadoBox.style.display = 'block';
-            atualizarBoxSalvo({
-                mateusId: data.mateusId,
-                ultimaSenha: data.novaSenha
-            });
-        } catch (e) {
-            mostrarErro('Erro de comunicação com o servidor: ' + e.message);
-        } finally {
-            btnContinuar.disabled = false;
-            btnContinuar.textContent = 'Continuar';
+          }
+          mostrarErro(data.mensagem || 'Não foi possível concluir o reset.');
+          return;
         }
+
+        concluirLoading(true);
+        document.getElementById('resId').textContent = data.mateusId || '';
+        document.getElementById('resSenha').textContent = data.novaSenha || '';
+        resultadoBox.style.display = 'block';
+        atualizarBoxSalvo({
+          mateusId: data.mateusId,
+          ultimaSenha: data.novaSenha
+        });
+      } catch (e) {
+        concluirLoading(false);
+        mostrarErro('Erro de comunicação com o servidor: ' + e.message);
+      } finally {
+        btnContinuar.disabled = false;
+        btnContinuar.textContent = 'Continuar';
+      }
     }
 
     document.getElementById('formReset').addEventListener('submit', (e) => {
-        e.preventDefault();
-        executarReset(nomeMaeSalvo);
+      e.preventDefault();
+      executarReset(nomeMaeSalvo);
     });
 
     function copiarTexto(idElemento) {
-        const txt = document.getElementById(idElemento).textContent;
-        if (!txt) return;
-        navigator.clipboard.writeText(txt);
+      const txt = document.getElementById(idElemento).textContent;
+      if (!txt) return;
+      navigator.clipboard.writeText(txt);
     }
 
-    // Se vier um CPF na URL (?cpf=...), já busca automaticamente
     const paramsUrl = new URLSearchParams(window.location.search);
     const cpfUrl = limparCpf(paramsUrl.get('cpf'));
     if (cpfUrl.length === 11) {
-        cpfInput.value = cpfUrl;
-        buscarPorCpf(true);
+      cpfInput.value = cpfUrl;
+      buscarPorCpf(true);
     }
-</script>
+  </script>
 </body>
 </html>
