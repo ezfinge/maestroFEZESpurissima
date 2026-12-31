@@ -21,6 +21,9 @@ public class AutomacaoMaestro {
     private static final SecureRandom RANDOM = new SecureRandom();
     private static final int MAX_TENTATIVAS_SENHA = 5;
 
+    private static final String CARACTERES_ESPECIAIS_SEGUROS = "@#!$";
+    private static final String CARACTERES_PROIBIDOS = "%*().&?/^\\~`'\"<>[]{};:,+=";
+
     public static class SessaoMaestro implements AutoCloseable {
         public final Playwright playwright;
         public final Browser browser;
@@ -794,17 +797,37 @@ public class AutomacaoMaestro {
 
     public static String gerarSenhaFacilValida() {
         String[] radicais = {"Mateus", "Equipe", "Acesso", "Portal", "Loja", "Turno", "Caixa"};
-        String[] especiais = {"@", "#", "!", "$"};
         String radical = radicais[RANDOM.nextInt(radicais.length)];
-        String especial1 = especiais[RANDOM.nextInt(especiais.length)];
-        String especial2 = especiais[RANDOM.nextInt(especiais.length)];
+        char esp1 = CARACTERES_ESPECIAIS_SEGUROS.charAt(RANDOM.nextInt(CARACTERES_ESPECIAIS_SEGUROS.length()));
+        char esp2 = CARACTERES_ESPECIAIS_SEGUROS.charAt(RANDOM.nextInt(CARACTERES_ESPECIAIS_SEGUROS.length()));
         int numero = 1000 + RANDOM.nextInt(8999);
-        String sufixo = String.valueOf(10 + RANDOM.nextInt(89));
-        String senha = radical + especial1 + numero + especial2 + sufixo;
-        if (senha.length() < 12) {
-            senha = senha + "A1";
+        int sufixo = 10 + RANDOM.nextInt(89);
+
+        String candidata = radical + esp1 + numero + esp2 + sufixo;
+        String limpa = sanitizarSenhaSegura(candidata);
+        if (limpa.length() < 12) {
+            limpa = limpa + "A1";
         }
-        return senha;
+        return limpa;
+    }
+
+    private static String sanitizarSenhaSegura(String senha) {
+        if (senha == null) return "";
+        StringBuilder sb = new StringBuilder(senha.length());
+        for (int i = 0; i < senha.length(); i++) {
+            char c = senha.charAt(i);
+            if (CARACTERES_PROIBIDOS.indexOf(c) >= 0) {
+                continue;
+            }
+            boolean letraOuNumero = (c >= 'A' && c <= 'Z')
+                    || (c >= 'a' && c <= 'z')
+                    || (c >= '0' && c <= '9');
+            boolean especialPermitido = CARACTERES_ESPECIAIS_SEGUROS.indexOf(c) >= 0;
+            if (letraOuNumero || especialPermitido) {
+                sb.append(c);
+            }
+        }
+        return sb.toString();
     }
 
     private static void salvarDiagnostico(Page page, String arquivo) {
