@@ -91,7 +91,9 @@
             padding: 5px 10px;
             font-size: 0.8rem;
             background: #2563eb;
+            white-space: nowrap;
         }
+        .btn-mini:hover { background: #1d4ed8; }
         .msg-vazio {
             margin-top: 10px;
             font-size: 0.88rem;
@@ -117,11 +119,11 @@
     <div id="cardConsulta" class="card-consulta">
         <div class="linha" id="linhaId">
             <span>Mateus ID: <strong id="valId"></strong></span>
-            <button type="button" class="btn-mini" onclick="copiar('valId')">Copiar</button>
+            <button type="button" class="btn-mini" onclick="copiarTexto('valId', this)">Copiar</button>
         </div>
         <div class="linha" id="linhaSenha">
             <span>Última senha: <strong id="valSenha"></strong></span>
-            <button type="button" class="btn-mini" onclick="copiar('valSenha')">Copiar</button>
+            <button type="button" class="btn-mini" onclick="copiarTexto('valSenha', this)">Copiar</button>
         </div>
         <div class="linha" style="margin-top:12px;">
             <a id="linkResetCpf" href="/reset" style="color:#93c5fd; font-size:0.88rem;">Abrir reset com este CPF →</a>
@@ -134,6 +136,17 @@
     const cpfConsulta = document.getElementById('cpfConsulta');
     const cardConsulta = document.getElementById('cardConsulta');
     const msgVazio = document.getElementById('msgVazio');
+
+    function extrairSenhaSalva(data) {
+        if (!data || typeof data !== 'object') return '';
+        return String(
+            data.ultimaSenha ??
+            data.novaSenha ??
+            data.senha ??
+            data.senhaAtual ??
+            ''
+        ).trim();
+    }
 
     formConsulta.addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -157,8 +170,9 @@
                 return;
             }
 
-            document.getElementById('valId').textContent = data.mateusId || 'Não salvo';
-            document.getElementById('valSenha').textContent = data.ultimaSenha || 'Não salva';
+            const senhaSalva = extrairSenhaSalva(data);
+            document.getElementById('valId').textContent = (data.mateusId || '').trim() || 'Não salvo';
+            document.getElementById('valSenha').textContent = senhaSalva || 'Não salva';
             document.getElementById('linkResetCpf').href = '/reset?cpf=' + encodeURIComponent(cpf);
             cardConsulta.style.display = 'block';
         } catch (err) {
@@ -167,10 +181,45 @@
         }
     });
 
-    function copiar(id) {
-        const texto = document.getElementById(id).textContent;
-        if (texto && texto !== 'Não salvo' && texto !== 'Não salva') {
-            navigator.clipboard.writeText(texto);
+    async function copiarTexto(idElemento, botao) {
+        const el = document.getElementById(idElemento);
+        if (!el) return;
+        const txt = (el.textContent || '').trim();
+        if (!txt || txt === 'Não salvo' || txt === 'Não salva') return;
+
+        let copiou = false;
+        try {
+            if (navigator.clipboard && window.isSecureContext) {
+                await navigator.clipboard.writeText(txt);
+                copiou = true;
+            }
+        } catch (_) {
+            copiou = false;
+        }
+
+        if (!copiou) {
+            const area = document.createElement('textarea');
+            area.value = txt;
+            area.setAttribute('readonly', '');
+            area.style.position = 'fixed';
+            area.style.opacity = '0';
+            document.body.appendChild(area);
+            area.select();
+            try {
+                copiou = document.execCommand('copy');
+            } catch (_) {
+                copiou = false;
+            }
+            document.body.removeChild(area);
+        }
+
+        if (botao) {
+            const textoOriginal = botao.dataset.label || botao.textContent;
+            botao.dataset.label = textoOriginal;
+            botao.textContent = copiou ? 'Copiado!' : 'Falhou';
+            setTimeout(() => {
+                botao.textContent = textoOriginal;
+            }, 1400);
         }
     }
 </script>
